@@ -10,16 +10,20 @@ public class Finish : MonoBehaviour
     //Creates boolean variable to dictate if level is complete
     public static bool levelCompleted = false;
 
+    private CollectablesManager collectablesManager;
+
+    public void Awake()
+    {
+        collectablesManager = GameObject.FindGameObjectsWithTag("Collectables")[0].GetComponent<CollectablesManager>();
+        GameObject timer = GameObject.FindGameObjectsWithTag("Timer")[0];
+        timer.GetComponent<Timer>().finishScript = this;
+    }
+
     // Start is called before the first frame update
     private void Start()
     {
+        //Gets audio source for finish sound
         finishSound = GetComponent<AudioSource>();
-    }
-
-    private void Awake()
-    {
-        GameObject timer = GameObject.FindGameObjectsWithTag("Timer")[0];
-        timer.GetComponent<Timer>().finishScript = this;
     }
 
     //OnTriggerEnter2D is from Unity library
@@ -41,6 +45,8 @@ public class Finish : MonoBehaviour
     //Function/void to call when level is completed
     private void CompleteLevel()
     {
+        levelCompleted = false;
+        collectablesManager.SaveFruits();
         //Loads the level of the next build index
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }

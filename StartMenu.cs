@@ -12,6 +12,7 @@ public class StartMenu : MonoBehaviour
         //Loads the next scene (level 1)
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
+
     //Quits Game
     public void Quit()
     {

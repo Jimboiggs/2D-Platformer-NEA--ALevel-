@@ -4,27 +4,28 @@ using UnityEngine;
 
 public class WaypointFollower : MonoBehaviour
 {
-    // Creates an array of waypoints to follow, serialized field so can be changed in the Unity editor
+    //Creates a list of waypoints to follow, serialized field so can be changed in the Unity editor
     [SerializeField] private GameObject[] waypoints;
-    // Int variable for current waypoint number we are moving towards
+    //Int variable for current waypoint index being moved towards from the list of waypoints
     private int currentWaypointIndex = 0;
 
-    // Float value for speed of moving game object (or units moved per second)
+    //Float value for speed of moving game object
     [SerializeField] private float speed = 2f;
 
-    // Public properties to access private fields
+    //Public because they need to be accessed in the editor
+    //Current waypoint game object
     public GameObject[] Waypoints => waypoints;
+    //Current waypoint index (corresponds to list of waypoints)
     public int CurrentWaypointIndex => currentWaypointIndex;
 
-    // Update is called once per frame
     private void Update()
     {
-        // Checks distance between moving game object and waypoint
+        //Checks distance between moving game object and waypoint
         if (Vector2.Distance(waypoints[currentWaypointIndex].transform.position, transform.position) < 0.1f)
         {
-            // Increments currentWaypointIndex by 1 when very close to waypoint
+            //Increments currentWaypointIndex by 1 when very close to waypoint
             currentWaypointIndex++;
-            // Reverts to 0 if end of array is reached
+            //Reverts index to 0 if index exceeds size of list
             if (currentWaypointIndex >= waypoints.Length)
             {
                 currentWaypointIndex = 0;

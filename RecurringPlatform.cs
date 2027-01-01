@@ -8,11 +8,13 @@ public class RecurringPlatform : MonoBehaviour
     [SerializeField] private float timeToDestroy = 1f;
     [SerializeField] private float timeToRespawn = 1f;
 
+    //Sprite and box collider 2D variables
     private SpriteRenderer sprite;
     private BoxCollider2D collider;
 
     private void Start()
     {
+        //Gets sprite renderer and box collider 2D components of recurring platform
         sprite = GetComponent<SpriteRenderer>();
         collider = GetComponent<BoxCollider2D>();
     }

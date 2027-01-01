@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
+    //Allows player's transformation/position to be read
     [SerializeField] private Transform player;
 
 
@@ -11,7 +12,6 @@ public class CameraController : MonoBehaviour
     private void LateUpdate()
     {
         //Each frame the camera is transformed to same position as player, keeping different Z value so the player can still be seen
-        //transform.position = Vector3.Lerp(transform.position, new Vector3 (player.position.x, player.position.y, transform.position.z), .1f);
         transform.position = new Vector3(player.position.x, player.position.y, transform.position.z);
     }
 }

@@ -6,7 +6,7 @@ public class OnOffPlatform : MonoBehaviour
 {
     //Float to determine how long the game object stays in its current state before changing
     [SerializeField] private float timePerState = 1f;
-
+    //Float to initially delay the platform changing state
     [SerializeField] private float initialDelay = 0f;
 
     //Creates sprite variable

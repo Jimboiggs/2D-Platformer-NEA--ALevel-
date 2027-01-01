@@ -9,9 +9,16 @@ public class ItemCollector : MonoBehaviour
     //Sets fruit counter to 0
     private int fruits = 0;
     //Allows fruit text overlay to be inserted in Unity editor
-    [SerializeField] private Text FruitsText;
+    public Text FruitsText;
     //Allows collection sound effect to be inserted in Unity editor
     [SerializeField] private AudioSource collectionSoundEffect;
+
+    private CollectablesManager collectablesManager;
+
+    public void Awake()
+    {
+        collectablesManager = GameObject.FindGameObjectsWithTag("Collectables")[0].GetComponent<CollectablesManager>();
+    }
 
     //Imports OnTriggerEnter2D
     private void OnTriggerEnter2D(Collider2D collision)
@@ -21,9 +28,9 @@ public class ItemCollector : MonoBehaviour
         {
             //Destroys fruit
             Destroy(collision.gameObject);
-            //Increments fruits counter by 1
-            fruits++;
-            FruitsText.text = "Fruits: " + fruits;
+
+            collectablesManager.AddFruits(1);
+
             //Plays fruit collection sound effect
             collectionSoundEffect.Play();
         }
