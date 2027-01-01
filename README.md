@@ -21,7 +21,7 @@ Features and techniques:\
 • Vectors
 
 Video test:
-https://www.youtube.com/watch?v=eI9u33uxcCE&t=221s
+https://youtu.be/eI9u33uxcCE?si=4ptgaFI_HLJ38fqr
 
 Images:
 <img width="1920" height="1080" alt="Start Screen" src="https://github.com/user-attachments/assets/6571df11-f3e5-4221-a41a-a02f1a8776d2" />
